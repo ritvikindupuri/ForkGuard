@@ -16,6 +16,7 @@
   <a href="#setup-instructions">Setup Instructions</a> &bull;
   <a href="#usage-guide">Usage Guide</a> &bull;
   <a href="#benchmarks--isolation-self-audit">Benchmarks &amp; Audit</a> &bull;
+  <a href="docs/ForkGuard_Technical_Documentation.pdf">Technical Documentation (PDF)</a> &bull;
   <a href="docs/RESULTS.md">Full Results</a> &bull;
   <a href="docs/demo.mp4">Demo Video</a>
 </p>
@@ -222,7 +223,7 @@ Measured with `python3 benchmarks/run_bench.py --iterations 30` (Linux 6.12, 8 C
 Score: 6/6 checks passed
 ```
 
-The test suite passes 16/16. Every test, audit check, the full detonation report and the benchmark methodology are explained in **[docs/RESULTS.md](docs/RESULTS.md)**.
+The test suite passes 16/16. Every test, audit check, the full detonation report and the benchmark methodology are explained in **[docs/RESULTS.md](docs/RESULTS.md)**. The polished **[Technical Documentation PDF](docs/ForkGuard_Technical_Documentation.pdf)** covers the architecture, sandbox runtime, snapshots and forks, egress proxy, quarantine and forensics.
 
 ---
 
