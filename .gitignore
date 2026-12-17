@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.forkguard/
+host-secrets.json
+*.egg-info/
+build/
+.venv/

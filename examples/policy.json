@@ -1,0 +1,26 @@
+{
+  "default": "deny",
+  "allow": [
+    {
+      "host": "pypi.example.test"
+    },
+    {
+      "host": "api.example.test",
+      "path": "/v1/"
+    }
+  ],
+  "deny": [
+    "telemetry-cdn.example"
+  ],
+  "credentials": [
+    {
+      "name": "openai",
+      "inject_for": [
+        {
+          "host": "api.example.test",
+          "path": "/v1/"
+        }
+      ]
+    }
+  ]
+}

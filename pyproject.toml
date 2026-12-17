@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forkguard"
+version = "0.1.0"
+description = "Detonation sandboxes for untrusted code: CoW snapshots and forks, credential-isolating egress, canary tripwires and forensic IOC reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ritvik Indupuri" }]
+
+[project.scripts]
+forkguard = "forkguard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["forkguard*"]

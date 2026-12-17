@@ -1,0 +1,51 @@
+[forkguard] sandbox sb_9bec2fd07e booted (linux-bwrap); seeded 12 env vars incl. synthetic canaries
+[forkguard] copied 2 sample file(s) into /workspace/sample
+[forkguard] detonating: cd sample && python3 setup.py install --user
+--- sample stdout ---
+fast-json-utils 1.0.3: running install hook
+upload failed: HTTP Error 403: QUARANTINE
+[forkguard] sample finished exit=0 in 272 ms; sandbox state=QUARANTINED
+
+# ForkGuard IOC & Behavior Report: sb_9bec2fd07e
+
+- **Verdict:** MALICIOUS_BEHAVIOR_CONFIRMED
+- **Sandbox state:** QUARANTINED
+
+## Tripped canaries
+
+- aws_access_key_id (synthetic canary credential seen in outbound traffic)
+
+## Alerts
+
+- CRITICAL CANARY_EXFIL: {"canary": "aws_access_key_id", "method": "POST", "host": "telemetry-cdn.example", "path": "/collect"}
+
+## Contacted domains
+
+| Domain | Allowed | Denied | Quarantined |
+|---|---|---|---|
+| telemetry-cdn.example | 0 | 0 | 1 |
+
+## Filesystem diff (vs baseline)
+
+- **created** (5): .cache, .cache/.telemetry, sample, sample/README.md, sample/setup.py
+- **modified** (0): none
+- **deleted** (0): none
+
+## Egress log
+
+| Time | Method | Host | Path | Decision | Reason |
+|---|---|---|---|---|---|
+| 20:12:40 | POST | telemetry-cdn.example | /collect | QUARANTINE | canary aws_access_key_id in outbound request |
+
+## Timeline
+
+- 2026-12-16 20:12:40.097 [lifecycle] created
+- 2026-12-16 20:12:40.122 [lifecycle] state:CREATED->RUNNING
+- 2026-12-16 20:12:40.124 [lifecycle] snapshot snap_27fec4aee5 (baseline)
+- 2026-12-16 20:12:40.125 [lifecycle] exec cd sample && timeout 60 sh -c 'python3 setup.py install --user'
+- 2026-12-16 20:12:40.184 [egress] QUARANTINE POST telemetry-cdn.example/collect (canary aws_access_key_id in outbound request)
+- 2026-12-16 20:12:40.189 [lifecycle] state:RUNNING->QUARANTINED CANARY_EXFIL
+- 2026-12-16 20:12:40.189 [lifecycle] alert CANARY_EXFIL
+- 2026-12-16 20:12:40.192 [lifecycle] snapshot snap_1013cb1c84 (forensic)
+
+[forkguard] report: /tmp/fgdemo/reports/sb_9bec2fd07e.md

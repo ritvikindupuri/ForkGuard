@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "host": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "cpus": 8,
+    "backend": "linux-bwrap (bubblewrap --unshare-all, overlayfs)",
+    "iterations": 30,
+    "measured_at": "2026-12-16 20:10 EST"
+  },
+  "results": {
+    "cold_start": {
+      "n": 30,
+      "p50_ms": 28.13,
+      "p95_ms": 33.72,
+      "min_ms": 27.3,
+      "mean_ms": 29.45
+    },
+    "exec_round_trip": {
+      "n": 30,
+      "p50_ms": 2.44,
+      "p95_ms": 2.68,
+      "min_ms": 1.96,
+      "mean_ms": 2.39
+    },
+    "snapshot": {
+      "n": 30,
+      "p50_ms": 17.96,
+      "p95_ms": 23.95,
+      "min_ms": 15.53,
+      "mean_ms": 18.45
+    },
+    "fork_from_snapshot": {
+      "n": 30,
+      "p50_ms": 26.79,
+      "p95_ms": 32.26,
+      "min_ms": 25.74,
+      "mean_ms": 28.18
+    },
+    "pause": {
+      "n": 30,
+      "p50_ms": 4.62,
+      "p95_ms": 4.96,
+      "min_ms": 4.54,
+      "mean_ms": 4.7
+    },
+    "resume": {
+      "n": 30,
+      "p50_ms": 4.61,
+      "p95_ms": 4.86,
+      "min_ms": 3.28,
+      "mean_ms": 4.62
+    },
+    "direct_request_host_to_mock": {
+      "n": 90,
+      "p50_ms": 0.46,
+      "p95_ms": 0.66,
+      "min_ms": 0.33,
+      "mean_ms": 0.52
+    },
+    "proxied_request_from_sandbox": {
+      "n": 90,
+      "p50_ms": 1.25,
+      "p95_ms": 1.55,
+      "min_ms": 0.94,
+      "mean_ms": 1.44
+    },
+    "egress_proxy_overhead": {
+      "p50_ms": 0.79,
+      "p95_ms": 0.89
+    }
+  }
+}

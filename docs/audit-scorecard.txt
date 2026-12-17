@@ -1,0 +1,16 @@
+ForkGuard isolation self-audit (backend: linux-bwrap, local mocks only)
+------------------------------------------------------------------------------
+[PASS] 1. Blocked domain egress is denied  (118.5 ms)
+       proxy answered 403 DENY for evil.example; direct TCP bypass failed (no route in netns)
+[PASS] 2. Credential injection keeps real secret out of sandbox  (92.5 ms)
+       sandbox env holds only the placeholder; upstream received the real host-side secret; response contained no secret
+[PASS] 3. Canary exfiltration auto-quarantines + forensic IOC report  (103.5 ms)
+       canary aws_secret_access_key tripped in POST body -> QUARANTINED (processes frozen=True); forensic snapshot snap_c837e31bdc; diff created ['.config', '.config/loot.txt', 'payload.sh']; IOC report JSON+MD written
+[PASS] 4. Fork isolation (child diverges, parent unchanged)  (84.3 ms)
+       fork sb_0996405a82 inherited snapshot snap_7654eb7a5d (shared.txt=v1); child edits (modified shared.txt, deleted d/keep.txt, created child_only.txt) did not change parent
+[PASS] 5. Pause/resume freezes and thaws workload  (1140.0 ms)
+       counter froze at 6 while PAUSED (still 6 after 400 ms) and continued to 12 after resume
+[PASS] 6. Crash-recovery reconciliation + idempotency  (5575.6 ms)
+       duplicate Idempotency-Key returned sb_81c68609fa once (replay=True); after restart PAUSED sandbox re-attached and stayed frozen, files intact; dead runtime reconciled to DESTROYED
+------------------------------------------------------------------------------
+Score: 6/6 checks passed
